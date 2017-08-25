@@ -1,6 +1,6 @@
 This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please leave a comment.
 
-------------------
+
 SETUP
 
 1) Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
@@ -53,7 +53,7 @@ After the GUI comes up, insert your DMR ID and set frequency accordly
 Some other messages are likely to show up on promt and on the GUI itself, but the program connects to the reflector and works.
 
 
----------
+
 USING AFTER SETUP
 
 $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/null &
@@ -73,7 +73,7 @@ To make life simple, I've created startup scripts you can find on github.
 
 
 
----------
+
 TROUBLESHOOTING & TESTING LOG DATA
 
 
