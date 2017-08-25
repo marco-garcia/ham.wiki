@@ -1,7 +1,7 @@
 This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please leave a comment.
 
 
-SETUP
+*SETUP*
 
 1) Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
 
@@ -54,7 +54,7 @@ Some other messages are likely to show up on promt and on the GUI itself, but th
 
 
 
-USING AFTER SETUP
+*USING AFTER SETUP*
 
 $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/null &
 
@@ -74,7 +74,7 @@ To make life simple, I've created startup scripts you can find on github.
 
 
 
-TROUBLESHOOTING & TESTING LOG DATA
+*TROUBLESHOOTING & TESTING LOG DATA*
 
 
 https://wiki.winehq.org/Wine_User%27s_Guide#Serial_and_Parallel_Ports
