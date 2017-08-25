@@ -1,4 +1,4 @@
-This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please leave a comment.
+This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please send a message to pu2mkj@gmail.com .
 
 -------------
 *SETUP*
