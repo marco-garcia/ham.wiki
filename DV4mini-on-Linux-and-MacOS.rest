@@ -1,7 +1,6 @@
 This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please leave a comment.
 
-
-*SETUP*
+SETUP
 
 1) Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
 
@@ -53,8 +52,8 @@ After the GUI comes up, insert your DMR ID and set frequency accordly
 Some other messages are likely to show up on promt and on the GUI itself, but the program connects to the reflector and works.
 
 
-
-*USING AFTER SETUP*
+---------
+USING AFTER SETUP
 
 $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/null &
 
@@ -71,11 +70,9 @@ If you close dv4mini.exe, it'll also close dv_serial.exe. So to use the reflecto
 To make life simple, I've created startup scripts you can find on github.
 
 
-
-
-
-*TROUBLESHOOTING & TESTING LOG DATA*
-
+---------
+TROUBLESHOOTING & TESTING LOG DATA
+---------
 
 https://wiki.winehq.org/Wine_User%27s_Guide#Serial_and_Parallel_Ports
 
@@ -172,5 +169,3 @@ Aug 20 21:41:55 marco-Latitude-E5470 kernel: [77046.205910] cdc_acm: USB Abstrac
 Aug 20 21:42:11 marco-Latitude-E5470 ModemManager[965]: <info>  Creating modem with plugin 'Generic' and '1' ports
 Aug 20 21:42:11 marco-Latitude-E5470 ModemManager[965]: <warn>  Could not grab port (tty/ttyACM0): 'Cannot add port 'tty/ttyACM0', unhandled serial type'
 Aug 20 21:42:11 marco-Latitude-E5470 ModemManager[965]: <warn>  Couldn't create modem for device at '/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1': Failed to find primary AT port
-
-
