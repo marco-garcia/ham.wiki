@@ -77,10 +77,20 @@ If you close dv4mini.exe, it'll also close dv_serial.exe. So to use the reflecto
 
 *To make life simple*, I've created startup scripts "dv4mini_background":https://github.com/marco-garcia/ham/blob/master/dv4mini_background and "dv4mini_configure":https://github.com/marco-garcia/ham/blob/master/dv4mini_configure .
 
+---------
+
+.
+.
+.
+.
+.
+.
+.
+.
+.
 
 ---------
----------
----------
+
 *TROUBLESHOOTING & TESTING LOG DATA*
 
 *KEPT ONLY FOR REFERENCE, DO NOT USE*
