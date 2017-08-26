@@ -1,7 +1,7 @@
 This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please send a message to pu2mkj@gmail.com .
 
 -------------
-*SETUP*
+h1. *SETUP*
 
 *1)* Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
 
@@ -57,7 +57,7 @@ Some other messages are likely to show up on promt and on the GUI itself, but th
 
 
 ---------
-*USING AFTER SETUP*
+h1. *USING AFTER SETUP*
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/null &
 
@@ -146,15 +146,15 @@ bc. $ sudo udevadm control --reload-rules
 "http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf":http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf
 
 
-1) install mono-complete
+install mono-complete
 
 bc. $ sudo apt-get install mono-complete
 
-2) make a working directory 
+make a working directory 
 
 bc. $ mkdir ~/dv4mini
 
-3) download "ARM-Linux software" from http://www.dv4mini.de/edownload.html and move it to the working directory
+download "ARM-Linux software" from "http://www.dv4mini.de/edownload.html":http://www.dv4mini.de/edownload.html and move it to the working directory
 
 bc. $ cd ~/dv4mini
 $ mv ~/Downloads/ARMHF_32bit.zip ./
