@@ -146,7 +146,7 @@ bc. $ sudo udevadm control --reload-rules
 "http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf":http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf
 
 
-install mono-complete
+install mono-complete (didn't work for me)
 
 bc. $ sudo apt-get install mono-complete
 
@@ -158,10 +158,7 @@ download "ARM-Linux software" from "http://www.dv4mini.de/edownload.html":http:/
 
 bc. $ cd ~/dv4mini
 $ mv ~/Downloads/ARMHF_32bit.zip ./
-
-4) Unzip it
-
-bc. $ unzip ARMHF_32bit.zip
+$ unzip ARMHF_32bit.zip
 
 
 idVendor=04d8
