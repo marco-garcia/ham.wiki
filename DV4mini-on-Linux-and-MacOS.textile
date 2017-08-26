@@ -3,47 +3,49 @@ This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should wor
 -------------
 *SETUP*
 
-1) Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
+*1)* Install latest winehq "stable" release (by Aug 2017 version 2.0.2) following the procedures:
 
-Ubuntu: https://wiki.winehq.org/Ubuntu
-Debian: https://wiki.winehq.org/Debian
-MacOS: https://wiki.winehq.org/MacOS
+Ubuntu: "https://wiki.winehq.org/Ubuntu":https://wiki.winehq.org/Ubuntu
+Debian: "https://wiki.winehq.org/Debian":https://wiki.winehq.org/Debian
+MacOS: "https://wiki.winehq.org/MacOS":https://wiki.winehq.org/MacOS
 
-2) Set wine version to "Windows 10":
+*2)* Set wine version to "Windows 10":
 
 bc. $ winecfg
 
 tab "Applications" > "Windows version" > Windows 10 > OK
 
-3) create symlink on ~/.wine/dosdevices:
+*3)* create symlink on ~/.wine/dosdevices:
 
 bc. $ ln -s /dev/ttyACM0 ~/.wine/dosdevices/com4
 
 Important: make sure you have proper rights to access the device, by checking if your user is member of the group under wich it has been created:
 
 bc. $ ls -la /dev/ttyACM0
-bc. crw-rw---- 1 root dialout 166, 0 Ago 25 17:04 /dev/ttyACM0
-bc. $ cat /etc/group | grep dialout
-bc. dialout:x:20:your_user
+crw-rw---- 1 root dialout 166, 0 Ago 25 17:04 /dev/ttyACM0
+$ cat /etc/group | grep dialout
+dialout:x:20:your_user
 
 (optional) 3.1) the OS will try to catch the DV4mini stick as a system modem; to avoid that, and consequent error log entries, create an udev rule:
+
 bc. $ sudo vi /etc/udev/rules.d/49-dv4mini.rules
-bc. # 04d8:000a - DV4mini
-bc. ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
-bc. ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
+# 04d8:000a - DV4mini
+ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
+
 then reboot the system
 
-4) install DV4mini software (tested version 1.65)
+*4)* install DV4mini software (tested version 1.65)
 
 bc. $ wine 2016_05_23_setup.exe
 
-5) First start dv_serial.exe
+*5)* First start dv_serial.exe
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe
 
 If everything goes fine, you'll see in the logs the dv4mini dongle has been found by the dv_serial.exe (among a lot of other stuff)
 
-6) Then start dv4mini.exe
+*6)* Then start dv4mini.exe
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv4mini.exe
 
@@ -79,28 +81,29 @@ To make life simple, I've created startup scripts "dv4mini_background":https://g
 
 *KEPT ONLY FOR REFERENCE, DO NOT USE*
 
-https://wiki.winehq.org/Wine_User%27s_Guide#Serial_and_Parallel_Ports
+"https://wiki.winehq.org/Wine_User%27s_Guide#Serial_and_Parallel_Ports":https://wiki.winehq.org/Wine_User%27s_Guide#Serial_and_Parallel_Ports
 
 bc. wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe
+
+wait some seconds
 
 bc. wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv4mini.exe
 
 bc. $ sudo apt-get install wine
-bc. $ wine <dv4mini_installer>
+$ wine <dv4mini_installer>
 
 set wine configuration to Windows 10 version:
+
 bc. $ winecfg
 
-on my Ubuntu 16.04 the latest version available was Windows 8
-
 bc. $ winetricks vcrun2008
-bc. $ winetricks vcrun2012
-bc. $ winetricks vcrun2013
+$ winetricks vcrun2012
+$ winetricks vcrun2013
 
 bc. $ cd ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/
-bc. $ wine dv4mini.exe
+$ wine dv4mini.exe
 
-(...)
+bc. (...)
 err:module:import_dll Library VCRUNTIME140.dll (which is needed by L"C:\\Program Files (x86)\\DV4mini\\dv_serial.exe") not found
 err:module:import_dll Library api-ms-win-crt-stdio-l1-1-0.dll (which is needed by L"C:\\Program Files (x86)\\DV4mini\\dv_serial.exe") not found
 err:module:import_dll Library api-ms-win-crt-string-l1-1-0.dll (which is needed by L"C:\\Program Files (x86)\\DV4mini\\dv_serial.exe") not found
@@ -121,26 +124,26 @@ err:module:LdrInitializeThunk Main exe initialization for L"C:\\Program Files (x
 bc. $ strace -odv4mini_strace.log -e trace=open mono dv4mini.exe
 
 
-manual http://75.151.47.161/Manual-DV4mini_English-V2_0-2016_07_23.pdf
+DV4mini manual "http://75.151.47.161/Manual-DV4mini_English-V2_0-2016_07_23.pdf":http://75.151.47.161/Manual-DV4mini_English-V2_0-2016_07_23.pdf
 
 
-running DV4mini on Debian / Ubuntu and variants
+running DV4mini on Debian / Ubuntu and variants (didn't work for me)
 
-*** https://askubuntu.com/questions/486145/connecting-a-pyboard-via-usb-gives-could-not-grab-port-tty-ttyacm0
+"https://askubuntu.com/questions/486145/connecting-a-pyboard-via-usb-gives-could-not-grab-port-tty-ttyacm0":https://askubuntu.com/questions/486145/connecting-a-pyboard-via-usb-gives-could-not-grab-port-tty-ttyacm0
 
 bc. $ sudo vi /etc/udev/rules.d/49-dv4mini.rules
 
 bc. # 04d8:000a - DV4mini
-bc. ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
-bc. ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
-bc. SUBSYSTEMS=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", MODE:="0666"
-bc. KERNEL=="ttyACM*", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", MODE:="0666"
+ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
+ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", MODE:="0666"
+KERNEL=="ttyACM*", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", MODE:="0666"
 
 bc. $ sudo udevadm control --reload-rules
 
-http://www.kb8aob.info/running-a-dv4mini-on-a/
+"http://www.kb8aob.info/running-a-dv4mini-on-a/":http://www.kb8aob.info/running-a-dv4mini-on-a/
 
-http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf
+"http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf":http://www.buckhannonwv.info/ham//draft-3-of-how-to.pdf
 
 
 1) install mono-complete 
@@ -151,7 +154,7 @@ bc. $ mkdir ~/dv4mini
 
 3) download "ARM-Linux software" from http://www.dv4mini.de/edownload.html and move it to the working directory
 bc. $ cd ~/dv4mini
-bc. $ mv ~/Downloads/ARMHF_32bit.zip ./
+$ mv ~/Downloads/ARMHF_32bit.zip ./
 
 4) Unzip it
 bc. $ unzip ARMHF_32bit.zip
@@ -161,7 +164,7 @@ idVendor=04d8
 idProduct=000a
 
 
-usb 1-1: New USB device found, idVendor=04d8, idProduct=000a
+bc. usb 1-1: New USB device found, idVendor=04d8, idProduct=000a
 Aug 20 21:41:55 marco-Latitude-E5470 kernel: [77046.146789] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
 Aug 20 21:41:55 marco-Latitude-E5470 kernel: [77046.146791] usb 1-1: Product: DV4mini Virtual Com
 Aug 20 21:41:55 marco-Latitude-E5470 kernel: [77046.146793] usb 1-1: Manufacturer: DV4mini ASF
