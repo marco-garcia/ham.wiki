@@ -1,5 +1,7 @@
 This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should work on other Linux distros and MacOS as well. If you have the opportunity to test, please send a message to pu2mkj@gmail.com .
 
+Boot your system with the DV4mini USB stick pluged in, then follow the "SETUP" steps below. After making it work for the first time, check "USING AFTER SETUP" section.
+
 -------------
 h1. *SETUP*
 
@@ -15,7 +17,7 @@ bc. $ winecfg
 
 tab "Applications" > "Windows version" > Windows 10 > OK
 
-*3)* create symlink on ~/.wine/dosdevices:
+*3)* Create symlink on ~/.wine/dosdevices:
 
 bc. $ ln -s /dev/ttyACM0 ~/.wine/dosdevices/com4
 
@@ -26,16 +28,16 @@ crw-rw---- 1 root dialout 166, 0 Ago 25 17:04 /dev/ttyACM0
 $ cat /etc/group | grep dialout
 dialout:x:20:your_user
 
-(optional) 3.1) the OS will try to catch the DV4mini stick as a system modem; to avoid that, and consequent error log entries, create an udev rule:
+(optional) 3.1) The OS will try to catch the DV4mini stick as a system modem; to avoid that, and consequent error log entries, create an udev rule:
 
 bc. $ sudo vi /etc/udev/rules.d/49-dv4mini.rules
 # 04d8:000a - DV4mini
 ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
 ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
 
-then reboot the system
+Then reboot the system
 
-*4)* install DV4mini software (tested version 1.65)
+*4)* Install DV4mini software (tested version 1.65)
 
 bc. $ wine 2016_05_23_setup.exe
 
@@ -45,7 +47,7 @@ bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe
 
 If everything goes fine, you'll see in the logs the dv4mini dongle has been found by the dv_serial.exe (among a lot of other stuff)
 
-*6)* Then start dv4mini.exe
+*6)* Then start dv4mini.exe after some seconds
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv4mini.exe
 
@@ -59,6 +61,8 @@ Some other messages are likely to show up on promt and on the GUI itself, but th
 ---------
 h1. *USING AFTER SETUP*
 
+In order to have it working with last used settings, you only need dv_serial.exe running in background:
+
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/null &
 
 You could include this line on a boot script - but remember to run it as your user, as the settings reside in your home directory.
@@ -71,7 +75,7 @@ bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv4mini.exe
 If you close dv4mini.exe, it'll also close dv_serial.exe. So to use the reflector, you'll need to start dv_serial.exe again
 
 
-To make life simple, I've created startup scripts "dv4mini_background":https://github.com/marco-garcia/ham/blob/master/dv4mini_background and "dv4mini_configure":https://github.com/marco-garcia/ham/blob/master/dv4mini_configure .
+*To make life simple*, I've created startup scripts "dv4mini_background":https://github.com/marco-garcia/ham/blob/master/dv4mini_background and "dv4mini_configure":https://github.com/marco-garcia/ham/blob/master/dv4mini_configure .
 
 
 ---------
