@@ -25,7 +25,7 @@ tab "Applications" > "Windows version" > Windows 10 > OK
 
 *3)* Create symlink on ~/.wine/dosdevices:
 
-You'll need to find out what device is being created when you insert the DV4mini dongle (you could use "tail -f /var/log/syslog and watch the logs as you insert the USB device); in my case, it was /dev/ttyACM0
+You'll need to find out what device is being created when you insert the DV4mini dongle (you could use "tail -f /var/log/syslog" and watch the logs as you insert the USB device); in my case, it was /dev/ttyACM0
 
 bc. $ ln -s /dev/ttyACM0 ~/.wine/dosdevices/com4
 
