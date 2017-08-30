@@ -74,13 +74,11 @@ bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe > /dev/
 
 You could include this line on a boot script - but remember to run it as your user, as the settings reside in your home directory.
 
-
-Only if you wish to change the settings (i.e. the frequency or reflector, or even the mode):
+Only if you wish to change the settings (i.e. the frequency or reflector, or even the mode), you'll need to open dv4mini.exe - but remember to first start dv_serial.exe as mentioned above, and give at least 30 seconds for it to come up:
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv4mini.exe
 
 If you close dv4mini.exe, it'll also close dv_serial.exe. So to use the reflector, you'll need to start dv_serial.exe again
-
 
 *To make life simple*, I've created startup scripts "dv4mini_background":https://github.com/marco-garcia/ham/blob/master/dv4mini_background and "dv4mini_configure":https://github.com/marco-garcia/ham/blob/master/dv4mini_configure .
 
