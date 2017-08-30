@@ -25,6 +25,8 @@ tab "Applications" > "Windows version" > Windows 10 > OK
 
 *3)* Create symlink on ~/.wine/dosdevices:
 
+You'll need to find out what device is being created when you insert the DV4mini dongle (you could use "tail -f /var/log/syslog and watch the logs as you insert the USB device); in my case, it was /dev/ttyACM0
+
 bc. $ ln -s /dev/ttyACM0 ~/.wine/dosdevices/com4
 
 Important: make sure you have proper rights to access the device, by checking if your user is member of the group under wich it has been created:
@@ -34,14 +36,13 @@ crw-rw---- 1 root dialout 166, 0 Ago 25 17:04 /dev/ttyACM0
 $ cat /etc/group | grep dialout
 dialout:x:20:your_user
 
-(optional) 3.1) The OS will try to catch the DV4mini stick as a system modem; to avoid that, and consequent error log entries, create an udev rule:
+On Ubuntu 16.04, it was necessary to set the serial as "raw" interface, otherwise the voice quality when testing (i.e. connecting to echo module 99) will be bad; to fix that,create an udev rule:
 
 bc. $ sudo vi /etc/udev/rules.d/49-dv4mini.rules
 # 04d8:000a - DV4mini
-ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{ID_MM_DEVICE_IGNORE}="1"
-ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", ENV{MTP_NO_PROBE}="1"
+ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="000a", RUN+="/bin/stty -F /dev/%k raw"
 
-Then reboot the system
+Then reboot the system - actually it is always recommended to shutdown (power off) and then power on, to have energy on the USB dongle go off, otherwise you may experience serial connection problems.
 
 *4)* Install DV4mini software (tested version 1.65)
 
