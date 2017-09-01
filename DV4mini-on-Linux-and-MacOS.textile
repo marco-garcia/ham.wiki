@@ -21,6 +21,8 @@ MacOS: "https://wiki.winehq.org/MacOS":https://wiki.winehq.org/MacOS
 
 bc. $ winecfg
 
+First time you run winecfg, it's likely to ask you to install some additional modules, normally "mono" and "gecko" - just choose install/yes as much as it asks. After winecfg goes up:
+
 tab "Applications" > "Windows version" > Windows 10 > OK
 
 *3)* Create symlink on ~/.wine/dosdevices:
