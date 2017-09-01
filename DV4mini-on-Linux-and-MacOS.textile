@@ -60,6 +60,8 @@ bc. $ wine 2016_05_23_setup.exe
 
 bc. $ wine ~/.wine/drive_c/Program\ Files\ \(x86\)/DV4mini/dv_serial.exe
 
+Depending on what version of dv4mini software you've installed, the path can be either "Program Files (x86)" or "Program Files"; if "wine: cannot find (...)" appears, just change the command above accordly.
+
 If everything goes fine, you'll see in the logs the dv4mini dongle has been found by the dv_serial.exe (among a lot of other stuff)
 
 *6)* Then start dv4mini.exe after some seconds
