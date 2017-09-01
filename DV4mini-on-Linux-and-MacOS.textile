@@ -52,6 +52,8 @@ Then reboot the system - actually it is always recommended to shutdown (power of
 
 *4)* Install DV4mini software (tested version 1.65)
 
+Download dv4mini software from "http://www.dv4mini.de/edownload.html":http://www.dv4mini.de/edownload.html
+
 bc. $ wine 2016_05_23_setup.exe
 
 *5)* First start dv_serial.exe
