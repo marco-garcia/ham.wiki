@@ -38,6 +38,10 @@ crw-rw---- 1 root dialout 166, 0 Ago 25 17:04 /dev/ttyACM0
 $ cat /etc/group | grep dialout
 dialout:x:20:your_user
 
+If your user isn't on the proper group:
+
+bc. $ sudo usermod -aG dialout your_user
+
 On Ubuntu 16.04, it was necessary to set the serial as "raw" interface, otherwise the voice quality when testing (i.e. connecting to echo module 99) will be bad; to fix that,create an udev rule:
 
 bc. $ sudo vi /etc/udev/rules.d/49-dv4mini.rules
