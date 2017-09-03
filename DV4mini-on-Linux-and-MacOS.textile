@@ -2,6 +2,8 @@ This procedure has been tested under Ubuntu Linux 16.04 LTS only, but should wor
 
 Boot your system with the DV4mini USB stick pluged in, then follow the "SETUP" steps below. After making it work for the first time, check "USING AFTER SETUP" section.
 
+IMPORTANT: your system must be set to timezone UTC - on Debian/Ubuntu based distros, use "sudo dpkg-reconfigure tzdata", on the 1st screen "none of the above", and next "UTC"
+
 You can get your DV4mini USB stick & more information about the device at:
 
 "http://www.dv4mini.de":http://www.dv4mini.de
